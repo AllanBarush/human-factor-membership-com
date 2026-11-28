@@ -99,8 +99,8 @@ body {
               linear-gradient(140deg, #0E0C08 0%, #1C1810 50%, #231C12 100%);
   min-height: auto; padding: 100px 0;
 }
-#offer .section-inner { max-width: 940px; }
-.tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: 50px; background: var(--text-dim); overflow: hidden; }
+#offer .section-inner { max-width: 1180px; }
+.tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 50px; background: var(--text-dim); overflow: hidden; }
 .tier { background: var(--bg-deep); padding: 50px 32px; text-align: center; }
 .tier-label { font-weight: 300; font-size: 12px; letter-spacing: 5px; text-transform: uppercase; margin-bottom: 16px; }
 .tier-standard .tier-label { color: var(--text-sub); }
@@ -193,6 +193,23 @@ body {
 #compare td.no{color:rgba(140,130,114,0.6)}
 #compare tr:hover td{background:rgba(215,185,120,0.04)}
 @media(max-width:640px){#compare .cmp{font-size:12.5px}#compare th,#compare td{padding:11px 8px}}
+/* ===== silver (promocion personas fisicas) ===== */
+.tier-silver .tier-label{color:#C9CED6}
+.tier-silver .tier-price{color:#DDE1E6}
+.tier-silver .tier-features li.highlight{color:#DDE1E6;font-weight:500}
+.tier-silver .tier-cta{color:#DDE1E6;border-color:rgba(221,225,230,.45)}
+.tier-silver .tier-cta:hover{background:#DDE1E6;color:var(--bg-deep)}
+.tier{position:relative}
+.tier-badge{position:absolute;top:16px;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#0E0C08;background:#DDE1E6;padding:5px 11px;border-radius:10px}
+.tier-terms{font-family:var(--sans);font-size:12px;font-weight:300;line-height:1.65;color:var(--text-muted);margin-top:16px}
+#compare th:not(:first-child),#compare td:not(:first-child){width:19%}
+#compare th.s{color:#C9CED6}
+#compare td.s.in{color:#DDE1E6}
+.cmp-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cmp-wrap .cmp{min-width:620px}
+body.silver-cerrada .s, body.silver-cerrada [data-promo="silver"]{display:none !important}
+body.silver-cerrada .tiers{grid-template-columns:1fr 1fr}
+@media (max-width: 1000px){ .tiers{grid-template-columns:1fr} }
 </style>
 
 <style id="upd-sep26">
@@ -301,6 +318,27 @@ body {
 
     <div class="reveal" style="margin:0 0 34px;border:1px solid rgba(215,185,120,0.25);border-radius:10px;overflow:hidden"><img src="hero-human-factor.jpg" alt="The Human Factor — Financial Training Membership" style="width:100%;display:block" loading="lazy"></div>
     <div class="tiers reveal">
+      <!-- SILVER -->
+        <div class="tier tier-silver" data-promo="silver">
+          <img class="tier-card" src="card-silver-2026.jpg" alt="RiskMathics Financial Institute Membership Silver" loading="lazy">
+          <div class="tier-badge">Promoción · hasta el 4 de diciembre</div>
+          <div class="tier-label">Silver</div>
+          <div class="tier-sub">Exclusiva para personas físicas</div>
+          <div class="tier-price">MXN 29,650</div>
+          <div class="tier-currency">IVA incluido</div>
+          <div class="tier-desc">Tres cursos del catálogo vigente, a su elección, durante doce meses. Para quien invierte en su formación con su propio dinero.</div>
+          <ul class="tier-features">
+            <li class="highlight">3 Cursos a elegir del catálogo vigente.</li>
+            <li>40+ campos de alta especialización.</li>
+            <li>Clases en vivo, online o presenciales.</li>
+            <li>Vigencia de 12 meses desde la inscripción.</li>
+            <li class="highlight">Exclusiva para personas físicas: se factura únicamente a un RFC de persona física.</li>
+            <li>No incluye diplomados, programas ejecutivos ni certificaciones.</li>
+          </ul>
+          <div class="tier-terms">Personal, nominativa e intransferible. No la pueden pagar empresas. Promoción válida hasta el 4 de diciembre de 2026.</div>
+          <a href="#" class="tier-cta" onclick="openMembershipModal('SILVER','29,650');return false;">Elegir Silver</a>
+        </div>
+
       <!-- GOLD -->
         <div class="tier tier-standard">
           <img class="tier-card" src="card-gold-2026.jpg" alt="RiskMathics Financial Institute Membership Gold" loading="lazy">
@@ -370,23 +408,28 @@ body {
 <!-- ===== COMPARATIVA ===== -->
 <section id="compare">
   <div class="section-inner">
-    <h2 class="reveal" style="font-weight:700;font-size:clamp(28px,4vw,44px);letter-spacing:4px;text-transform:uppercase;text-align:center;">GOLD <span style="color:var(--accent)">vs</span> BLACK</h2>
+    <h2 class="reveal" style="font-weight:700;font-size:clamp(28px,4vw,44px);letter-spacing:4px;text-transform:uppercase;text-align:center;"><span class="s" style="color:#C9CED6">SILVER · </span>GOLD <span style="color:var(--accent)">·</span> BLACK</h2>
     <div class="accent-line reveal" style="margin-left:auto;margin-right:auto"></div>
-    <table class="cmp reveal">
-      <thead><tr><th>Beneficio</th><th>Gold</th><th>Black</th></tr></thead>
+    <div class="cmp-wrap reveal">
+    <table class="cmp">
+      <thead><tr><th>Beneficio</th><th class="s">Silver</th><th>Gold</th><th>Black</th></tr></thead>
       <tbody>
-        <tr><td>Diplomado completo a elegir</td><td class="in">Incluido</td><td class="in">Incluido</td></tr>
-        <tr><td>Programa Ejecutivo — cualquiera del catálogo</td><td class="no">—</td><td class="in">Incluido</td></tr>
-        <tr><td>2 electivos: curso (USD 300–800) o conferencia</td><td class="in">Incluido</td><td class="in">Incluido</td></tr>
-        <tr><td>Examen de certificación profesional</td><td class="in">1 shot · Derivados o Estructurados</td><td class="in">2 shots · Derivados y Alternativos</td></tr>
-        <tr><td>Certificación oficial con valor curricular</td><td class="in">Incluido</td><td class="in">Incluido</td></tr>
-        <tr><td>Magazine, papers, webinars y podcasts</td><td class="in">Incluido</td><td class="in">Incluido</td></tr>
-        <tr><td>Conference — acceso VIP, cenas y comidas privadas</td><td class="no">—</td><td class="in">Incluido</td></tr>
-        <tr><td>Financial Running — inscripción incluida</td><td class="no">—</td><td class="in">Incluido</td></tr>
-        <tr><td>Networking con autoridades de las finanzas y el cine</td><td class="no">—</td><td class="in">Incluido</td></tr>
-        <tr><td>Eventos privados en sedes de gran exclusividad</td><td class="no">—</td><td class="in">Incluido</td></tr>
+        <tr><td>Precio</td><td class="s in">MXN 29,650 IVA incluido</td><td class="in">USD 3,450 + IVA</td><td class="in">USD 4,850 + IVA</td></tr>
+        <tr><td>Quién puede comprarla</td><td class="s in">Solo personas físicas</td><td class="in">Persona física o empresa</td><td class="in">Persona física o empresa</td></tr>
+        <tr><td>Vigencia desde la inscripción</td><td class="s in">12 meses</td><td class="in">14 meses</td><td class="in">14 meses</td></tr>
+        <tr><td>Diplomado completo a elegir</td><td class="s no">—</td><td class="in">Incluido</td><td class="in">Incluido</td></tr>
+        <tr><td>Programa Ejecutivo — cualquiera del catálogo</td><td class="s no">—</td><td class="no">—</td><td class="in">Incluido</td></tr>
+        <tr><td>Cursos</td><td class="s in">3 cursos del catálogo vigente</td><td class="in">2 electivos: curso (USD 300–800) o conferencia</td><td class="in">2 electivos: curso (USD 300–800) o conferencia</td></tr>
+        <tr><td>Examen de certificación profesional</td><td class="s no">—</td><td class="in">1 shot · Derivados o Estructurados</td><td class="in">2 shots · Derivados y Alternativos</td></tr>
+        <tr><td>Certificación oficial con valor curricular</td><td class="s no">—</td><td class="in">Incluido</td><td class="in">Incluido</td></tr>
+        <tr><td>Magazine, papers, webinars y podcasts</td><td class="s no">—</td><td class="in">Incluido</td><td class="in">Incluido</td></tr>
+        <tr><td>Conference — acceso VIP, cenas y comidas privadas</td><td class="s no">—</td><td class="no">—</td><td class="in">Incluido</td></tr>
+        <tr><td>Financial Running — inscripción incluida</td><td class="s no">—</td><td class="no">—</td><td class="in">Incluido</td></tr>
+        <tr><td>Networking con autoridades de las finanzas y el cine</td><td class="s no">—</td><td class="no">—</td><td class="in">Incluido</td></tr>
+        <tr><td>Eventos privados en sedes de gran exclusividad</td><td class="s no">—</td><td class="no">—</td><td class="in">Incluido</td></tr>
       </tbody>
     </table>
+    </div>
     <p class="reveal" style="text-align:center;margin-top:26px;font-family:var(--serif);font-style:italic;color:var(--text-sub);font-size:15px">The best investment is in you.</p>
   </div>
 </section>
@@ -542,7 +585,12 @@ body {
     <h3 style="font-size:22px;font-weight:600;color:#fff;margin-bottom:28px;font-family:var(--sans)">Obtener Membresía</h3>
 
     <!-- Plan selector -->
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px" id="plan-selector">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:28px" id="plan-selector">
+      <div id="plan-silver" data-promo="silver" onclick="selectPlan('SILVER','29,650','29650')" style="cursor:pointer;border:1px solid rgba(221,225,230,0.25);border-radius:8px;padding:20px;transition:all 0.2s">
+        <div style="font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:#C9CED6;margin-bottom:6px;font-family:var(--sans)">Silver</div>
+        <div style="font-size:24px;font-weight:300;color:#fff;font-family:var(--sans)">$29,650 <span style="font-size:12px;color:#8C8272">MXN IVA incl.</span></div>
+        <div style="font-size:12px;color:#8C8272;margin-top:8px;font-family:var(--sans)">3 Cursos · 12 meses · Solo personas físicas</div>
+      </div>
       <div id="plan-gold" onclick="selectPlan('GOLD','$3,450','3450')" style="cursor:pointer;border:1px solid rgba(215,185,120,0.2);border-radius:8px;padding:20px;transition:all 0.2s">
         <div style="font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:#8C8272;margin-bottom:6px;font-family:var(--sans)">Gold</div>
         <div style="font-size:26px;font-weight:300;color:#fff;font-family:var(--sans)">$3,450 <span style="font-size:13px;color:#8C8272">USD + IVA</span></div>
@@ -610,20 +658,24 @@ body {
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
             <div><label style="display:block;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:#504A3E;margin-bottom:7px;font-family:var(--sans)">Régimen Fiscal</label>
               <select id="m-regime" style="width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:6px;padding:11px;color:#fff;font-size:13px;font-family:var(--sans)">
-                <option value="601">601 - General Personas Morales</option>
+                <option value="601" data-pm="1">601 - General Personas Morales</option>
+                <option value="605">605 - Sueldos y Salarios</option>
                 <option value="612">612 - Actividades Empresariales PF</option>
                 <option value="626">626 - Simplificado de Confianza</option>
+                <option value="616">616 - Sin obligaciones fiscales</option>
               </select></div>
             <div><label style="display:block;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:#504A3E;margin-bottom:7px;font-family:var(--sans)">Uso CFDI</label>
               <select id="m-cfdi" style="width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:6px;padding:11px;color:#fff;font-size:13px;font-family:var(--sans)">
                 <option value="D10">D10 - Servicios Educativos</option>
                 <option value="G03">G03 - Gastos en General</option>
+                <option value="S01">S01 - Sin efectos fiscales</option>
               </select></div>
           </div>
         </div>
         <div><label style="display:block;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:#504A3E;margin-bottom:7px;font-family:var(--sans)">Email Facturación</label>
           <input id="m-fiscal-email" type="email" style="width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:6px;padding:11px 14px;color:#fff;font-size:14px;font-family:var(--sans);box-sizing:border-box;outline:none" placeholder="facturacion@empresa.com"></div>
       </div>
+      <div id="m-pf-err" style="display:none;color:#E8A09A;font-size:12px;line-height:1.5;font-family:var(--sans);margin:4px 0 10px"></div>
       <div style="display:flex;gap:12px;margin-top:8px">
         <button onclick="mStep(1)" style="flex:1;background:transparent;border:1px solid rgba(255,255,255,0.15);border-radius:6px;padding:14px;font-size:13px;color:#8C8272;cursor:pointer;font-family:var(--sans)">← Atrás</button>
         <button onclick="mStep(3)" style="flex:2;background:var(--accent);color:#0E0C08;border:none;border-radius:6px;padding:14px;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--sans)">Continuar →</button>
@@ -678,10 +730,40 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
 <script>
 const BLOCKED_DOMAINS=['gmail','yahoo','hotmail','outlook','live','icloud','proton','aol','yandex'];
-let selPlan='BLACK',selPriceLabel='$4,850',selPriceNum='4850';
+let selPlan='BLACK',selPriceLabel='$4,850',selPriceNum='4850',mPaso=1;
+const PLANS={
+  SILVER:{label:'Silver',cur:'MXN',num:'29650',display:'MXN 29,650 IVA incluido',stripe:'https://buy.stripe.com/6oU00b0V15qE089cfn2RB1c'},
+  GOLD:{label:'Gold',cur:'USD',num:'3450',display:'$3,450 USD + IVA',stripe:'https://buy.stripe.com/14A4gr47dcT6dYZ3IR2RA3I'},
+  BLACK:{label:'Black',cur:'USD',num:'4850',display:'$4,850 USD + IVA',stripe:'https://buy.stripe.com/00w4grfPV2esf33gvD2RA3J'}
+};
+const SILVER_CIERRE=new Date('2026-12-04T23:59:59-06:00').getTime();
+function silverAbierta(){return Date.now()<=SILVER_CIERRE;}
+if(!silverAbierta()){document.body.classList.add('silver-cerrada');}
+const RFC_PF=/^[A-ZÑ&]{4}\d{6}[A-Z\d]{3}$/;
+const _txtOrig={};
+function modoPersonaFisica(on){
+  var em=document.getElementById('m-email'),co=document.getElementById('m-co');
+  var lem=em&&em.previousElementSibling,lco=co&&co.previousElementSibling,ltax=document.getElementById('m-tax-lbl');
+  if(lem&&!('em' in _txtOrig)){_txtOrig.em=lem.textContent;_txtOrig.co=lco.textContent;_txtOrig.tax=ltax?ltax.textContent:'RFC *';}
+  if(lem){lem.textContent=on?'Email *':_txtOrig.em;}
+  if(lco){lco.textContent=on?'Empresa (opcional)':_txtOrig.co;}
+  if(ltax){ltax.textContent=on?'RFC de persona física (13 caracteres) *':_txtOrig.tax;}
+  document.querySelectorAll('input[name="m-inv"]').forEach(function(r){
+    var lab=r.closest('label');
+    if(r.value==='persona_fisica'){ if(on){r.checked=true;} if(lab)lab.style.display=''; }
+    else { if(lab)lab.style.display=on?'none':''; }
+  });
+  var fis=document.getElementById('m-fiscal');
+  if(fis&&on){fis.style.display='block';}
+  var reg=document.getElementById('m-regime');
+  if(reg){ Array.prototype.forEach.call(reg.options,function(o){ if(o.getAttribute('data-pm')){o.hidden=on;o.disabled=on;} });
+    if(on&&reg.value==='601'){reg.value='605';} }
+  var err=document.getElementById('m-pf-err'); if(err){err.style.display='none';}
+}
 
 function openInfoModal(){document.getElementById('modal-info').style.display='block';document.body.style.overflow='hidden';}
 function openMembershipModal(plan,price){
+  if(plan==='SILVER'&&!silverAbierta()){alert('La promoción Silver cerró el 4 de diciembre de 2026. Conozca Gold y Black.');plan='GOLD';price='$3,450';}
   selPlan=plan;selPriceLabel=price;selPriceNum=price.replace('$','').replace(',','');
   selectPlan(plan,price,selPriceNum);
   document.getElementById('modal-membresia').style.display='block';
@@ -691,25 +773,45 @@ function closeModal(id){document.getElementById(id).style.display='none';documen
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal('modal-info');closeModal('modal-membresia');}});
 
 function selectPlan(plan,price,num){
-  selPlan=plan;selPriceLabel=price;selPriceNum=num;
-  document.getElementById('plan-gold').style.borderColor=plan==='GOLD'?'var(--accent)':'rgba(215,185,120,0.2)';
-  document.getElementById('plan-gold').style.background=plan==='GOLD'?'rgba(215,185,120,0.06)':'transparent';
-  document.getElementById('plan-pre').style.borderColor=plan==='BLACK'?'var(--accent)':'rgba(215,185,120,0.2)';
-  document.getElementById('plan-pre').style.background=plan==='BLACK'?'rgba(215,185,120,0.06)':'transparent';
+  if(plan==='SILVER'&&!silverAbierta()){plan='GOLD';price='$3,450';num='3450';}
+  selPlan=plan;selPriceLabel=price;selPriceNum=num||(PLANS[plan]||PLANS.BLACK).num;
+  [['plan-silver','SILVER','221,225,230'],['plan-gold','GOLD','215,185,120'],['plan-pre','BLACK','215,185,120']].forEach(function(r){
+    var el=document.getElementById(r[0]); if(!el) return; var on=plan===r[1];
+    el.style.borderColor=on?'rgba('+r[2]+',1)':'rgba('+r[2]+',0.2)';
+    el.style.background=on?'rgba('+r[2]+',0.06)':'transparent';
+  });
+  modoPersonaFisica(plan==='SILVER');
+  if(mPaso===3){ resumenPago(); renderPayPal(); }
+}
+function resumenPago(){
+  var p=PLANS[selPlan]||PLANS.BLACK;
+  document.getElementById('m-sum-plan').textContent=p.label+' Membership';
+  document.getElementById('m-sum-price').textContent=p.display;
+  var name=(document.getElementById('m-fn').value||'')+' '+(document.getElementById('m-ln').value||'');
+  document.getElementById('m-sum-name').textContent=name.trim()+' · '+(document.getElementById('m-email').value||'');
+}
+function validarPersonaFisica(){
+  if(selPlan!=='SILVER') return true;
+  var err=document.getElementById('m-pf-err');
+  var rfc=(document.getElementById('m-taxid').value||'').trim().toUpperCase().replace(/\s|-/g,'');
+  document.getElementById('m-taxid').value=rfc;
+  var msg='';
+  if(!RFC_PF.test(rfc)) msg='Silver es exclusiva para personas físicas: capture un RFC de persona física de 13 caracteres (ej. GOMA850101AB1).';
+  else if(document.getElementById('m-regime').value==='601') msg='El régimen 601 es de personas morales. Silver solo se factura a personas físicas.';
+  if(msg){ if(err){err.textContent=msg;err.style.display='block';} return false; }
+  if(err) err.style.display='none';
+  return true;
 }
 
 function mStep(n){
+  if(n===3&&mPaso===2&&!validarPersonaFisica()) return;
+  mPaso=n;
   [1,2,3].forEach(s=>{
     document.getElementById('ms'+s).style.display=s===n?'block':'none';
     const ind=document.getElementById('si'+s);
     if(ind){ind.style.borderBottomColor=s<=n?'var(--accent)':'rgba(255,255,255,0.1)';ind.style.color=s<=n?'var(--accent)':'#504A3E';}
   });
-  if(n===3){
-    document.getElementById('m-sum-plan').textContent=selPlan+' Membership';
-    document.getElementById('m-sum-price').textContent=selPriceLabel+' USD + IVA';
-    const name=(document.getElementById('m-fn').value||'')+ ' '+(document.getElementById('m-ln').value||'');
-    document.getElementById('m-sum-name').textContent=name.trim()+' · '+(document.getElementById('m-email').value||'');
-  }
+  if(n===3){ resumenPago(); renderPayPal(); }
 }
 
 document.addEventListener('change',e=>{
@@ -735,8 +837,9 @@ async function submitInfoForm(e){
   }catch(err){btn.textContent='Solicitar Información';btn.disabled=false;errDiv.textContent='Error. Intenta de nuevo.';errDiv.style.display='block';}
 }
 
-async function submitMembresia(){
-  const payload={first_name:document.getElementById('m-fn').value,last_name:document.getElementById('m-ln').value,business_email:document.getElementById('m-email').value,phone_country_code:document.getElementById('m-cc').value,phone_number:document.getElementById('m-phone').value,company:document.getElementById('m-co').value,job_title:document.getElementById('m-job').value,country_code:'MX',plan_code:selPlan,amount_paid:parseFloat(selPriceNum),currency:'USD',invoice_type:document.querySelector('input[name="m-inv"]:checked')?.value||'none',tax_id:document.getElementById('m-taxid')?.value||'',tax_regime:document.getElementById('m-regime')?.value||'',cfdi_use:document.getElementById('m-cfdi')?.value||'',fiscal_email:document.getElementById('m-fiscal-email')?.value||''};
+async function submitMembresia(det){
+  const pl=PLANS[selPlan]||PLANS.BLACK;
+  const payload={payment_ref:(det&&det.id)||null,payment_confirmed:!!(det&&det.status==='COMPLETED'),first_name:document.getElementById('m-fn').value,last_name:document.getElementById('m-ln').value,business_email:document.getElementById('m-email').value,phone_country_code:document.getElementById('m-cc').value,phone_number:document.getElementById('m-phone').value,company:document.getElementById('m-co').value,job_title:document.getElementById('m-job').value,country_code:'MX',plan_code:selPlan,amount_paid:parseFloat(pl.num),currency:pl.cur,invoice_type:(selPlan==='SILVER'?'persona_fisica':(document.querySelector('input[name="m-inv"]:checked')?.value||'none')),tax_id:document.getElementById('m-taxid')?.value||'',tax_regime:document.getElementById('m-regime')?.value||'',cfdi_use:document.getElementById('m-cfdi')?.value||'',fiscal_email:document.getElementById('m-fiscal-email')?.value||''};
   try{
     await fetch('https://bffdsgvgcvmojobfiuay.supabase.co/functions/v1/membership-handler',{
       method:'POST',
@@ -749,36 +852,48 @@ async function submitMembresia(){
 }
 </script>
 <script>
-/* PayPal real checkout — monto segun plan seleccionado (Gold $3,450 / Black $4,850 USD) */
+/* Pago: Stripe por plan; PayPal con la moneda del plan (MXN Silver, USD Gold/Black) */
 function payStripe(){
-  var links={GOLD:'https://buy.stripe.com/14A4gr47dcT6dYZ3IR2RA3I',BLACK:'https://buy.stripe.com/00w4grfPV2esf33gvD2RA3J'};
-  var plan=(typeof selPlan!=='undefined'&&selPlan)?selPlan:'BLACK';
-  window.location.href=links[plan]||links.BLACK;
+  if(selPlan==='SILVER'&&!silverAbierta()){alert('La promoción Silver cerró el 4 de diciembre de 2026.');return;}
+  if(!validarPersonaFisica()){mStep(2);return;}
+  var p=PLANS[selPlan]||PLANS.BLACK, url=p.stripe;
+  var em=(document.getElementById('m-email')||{}).value||'';
+  if(em) url+=(url.indexOf('?')<0?'?':'&')+'prefilled_email='+encodeURIComponent(em.trim());
+  window.location.href=url;
 }
-(function(){
+var ppCargando={}, ppBtn=null;
+function renderPayPal(){
+  var c=document.getElementById('paypal-button-container'); if(!c) return;
+  var cur=(PLANS[selPlan]||PLANS.BLACK).cur, ns='paypal_'+cur.toLowerCase();
+  if(ppBtn&&ppBtn.close){ try{ppBtn.close();}catch(e){} } ppBtn=null; c.innerHTML='';
+  if(window[ns]){ botonPayPal(window[ns]); return; }
+  if(ppCargando[cur]) return; ppCargando[cur]=true;
   var s=document.createElement('script');
-  s.src='https://www.paypal.com/sdk/js?client-id=AfH24JZZa4XKFQwlhKWfrvnjiTyx8HG1U4IjCjJCAGuic0-M_dR8rfz4MimcPHt3ytiCnIVNXW2PSC51&currency=USD&intent=capture';
-  s.onload=function(){
-    if(!window.paypal) return;
-    paypal.Buttons({
-      style:{layout:'vertical',color:'gold',shape:'pill',label:'pay',height:48},
-      createOrder:function(data,actions){
-        var amt=(typeof selPriceNum!=='undefined'&&selPriceNum)?String(selPriceNum):'4850';
-        var plan=(typeof selPlan!=='undefined')?selPlan:'BLACK';
-        return actions.order.create({purchase_units:[{description:'RiskMathics Financial Annual Membership — '+plan,amount:{value:amt,currency_code:'USD'}}]});
-      },
-      onApprove:function(data,actions){
-        return actions.order.capture().then(function(details){
-          try{ submitMembresia(); }catch(e){}
-          var ok=document.getElementById('m-ok'); if(ok){ok.style.display='block'; ok.scrollIntoView({behavior:'smooth'});}
-          [1,2,3].forEach(function(n){var el=document.getElementById('ms'+n); if(el) el.style.display='none';});
-        });
-      },
-      onError:function(err){ alert('Hubo un problema con el pago. Intenta de nuevo o escríbenos.'); }
-    }).render('#paypal-button-container');
-  };
+  s.src='https://www.paypal.com/sdk/js?client-id=AfH24JZZa4XKFQwlhKWfrvnjiTyx8HG1U4IjCjJCAGuic0-M_dR8rfz4MimcPHt3ytiCnIVNXW2PSC51&currency='+cur+'&intent=capture';
+  s.setAttribute('data-namespace',ns);
+  s.onload=function(){ ppCargando[cur]=false; if(mPaso===3&&(PLANS[selPlan]||PLANS.BLACK).cur===cur){ c.innerHTML=''; botonPayPal(window[ns]); } };
   document.body.appendChild(s);
-})();
+}
+function botonPayPal(pp){
+  if(!pp) return;
+  ppBtn=pp.Buttons({
+    style:{layout:'vertical',color:'gold',shape:'pill',label:'pay',height:48},
+    createOrder:function(data,actions){
+      if(selPlan==='SILVER'&&(!silverAbierta()||!validarPersonaFisica())){return Promise.reject(new Error('silver'));}
+      var p=PLANS[selPlan]||PLANS.BLACK;
+      return actions.order.create({purchase_units:[{description:'RiskMathics Financial Annual Membership — '+p.label,amount:{value:p.num,currency_code:p.cur}}]});
+    },
+    onApprove:function(data,actions){
+      return actions.order.capture().then(function(details){
+        try{ submitMembresia(details); }catch(e){}
+        var ok=document.getElementById('m-ok'); if(ok){ok.style.display='block'; ok.scrollIntoView({behavior:'smooth'});}
+        [1,2,3].forEach(function(n){var el=document.getElementById('ms'+n); if(el) el.style.display='none';});
+      });
+    },
+    onError:function(err){ alert('Hubo un problema con el pago. Intenta de nuevo o escríbenos.'); }
+  });
+  ppBtn.render('#paypal-button-container');
+}
 </script>
 </body>
 </html>
